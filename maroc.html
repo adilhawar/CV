@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Découverte du Maroc — culture, paysages et focus sur le Sahara marocain. Conseils pratiques, photos et activités.">
+    <title>Découverte du Maroc — Sahara & Culture</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root{
+            --bg:#f7f7f9;
+            --card:#ffffff;
+            --accent:#c27a2a; /* sand color */
+            --primary:#0f5f4f; /* deep teal */
+            --muted:#6b6b6b;
+            --radius:10px;
+            --container:1100px;
+        }
+        *{box-sizing:border-box}
+        body{
+            margin:0; font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+            background:var(--bg); color:#182026; -webkit-font-smoothing:antialiased;
+            line-height:1.6;
+        }
+        .site-header{
+            background:linear-gradient(90deg, rgba(15,95,79,0.95), rgba(19,125,108,0.9));
+            color:#fff; padding:2rem 1rem; position:relative; overflow:hidden;
+        }
+        .container{max-width:var(--container); margin:0 auto; padding:0 1rem}
+        nav{display:flex; justify-content:space-between; align-items:center; gap:1rem}
+        .brand{font-weight:700; letter-spacing:0.2px}
+        .nav-links a{color:rgba(255,255,255,0.95); text-decoration:none; margin-left:1rem; font-weight:600}
+        .hero{
+            display:grid; grid-template-columns:1fr 420px; gap:2rem; align-items:center; margin-top:1.5rem;
+        }
+        .hero h1{font-size:2.1rem; margin:0 0 0.5rem;}
+        .hero p.lead{margin:0 0 1rem; color:rgba(255,255,255,0.92)}
+        .cta{display:inline-block; background:var(--accent); color:#fff; padding:0.6rem 1rem; border-radius:8px; text-decoration:none; font-weight:600}
+        .hero-visual{border-radius:var(--radius); overflow:hidden; box-shadow:0 8px 30px rgba(3,10,9,0.2)}
+        .hero-visual img{width:100%; height:100%; object-fit:cover; display:block}
+
+        main{max-width:var(--container); margin:2rem auto; padding:0 1rem}
+        .grid{display:grid; grid-template-columns:repeat(12,1fr); gap:1.25rem}
+        .card{background:var(--card); border-radius:var(--radius); padding:1.25rem; box-shadow:0 6px 20px rgba(11,20,19,0.05)}
+        .col-8{grid-column:span 8}
+        .col-4{grid-column:span 4}
+        h2{color:var(--primary); margin-top:0}
+        .muted{color:var(--muted)}
+        .stats{display:flex; gap:1rem; margin-top:1rem}
+        .stat{flex:1; background:linear-gradient(180deg,#fff,#fbfbfb); padding:0.8rem; border-radius:8px; text-align:center}
+        .gallery{display:grid; grid-template-columns:repeat(3,1fr); gap:0.6rem}
+        .gallery img{width:100%; height:150px; object-fit:cover; border-radius:6px}
+        ul.bullets{padding-left:1.2rem}
+        footer{margin-top:2rem; padding:1.25rem 0; text-align:center; color:var(--muted)}
+
+        /* Responsive */
+        @media (max-width:900px){
+            .hero{grid-template-columns:1fr}
+            .grid{grid-template-columns:repeat(6,1fr)}
+            .col-8{grid-column:span 6}
+            .col-4{grid-column:span 6}
+            .gallery img{height:110px}
+        }
+        @media (max-width:520px){
+            .nav-links{display:none}
+            .hero h1{font-size:1.6rem}
+            .gallery{grid-template-columns:repeat(2,1fr)}
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <nav>
+                <div class="brand">Découverte du Maroc</div>
+                <div class="nav-links">
+                    <a href="#presentation">Accueil</a>
+                    <a href="#sahara">Sahara</a>
+                    <a href="#galerie">Galerie</a>
+                    <a href="#pratique">Pratique</a>
+                </div>
+            </nav>
+
+            <div class="hero">
+                <div>
+                    <h1>Le Maroc — entre montagnes, villes impériales et le Sahara infini</h1>
+                    <p class="lead">Explorez la richesse culturelle, les paysages contrastés et découvrez le Sahara marocain — dunes, traditions nomades et expériences inoubliables.</p>
+                    <a class="cta" href="#sahara">Découvrir le Sahara</a>
+                </div>
+                <div class="hero-visual" aria-hidden="true">
+                    <img src="images/Erg_Chebbi_dunes.jpg" alt="Dunes du Sahara marocain (Erg Chebbi)">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="presentation" class="grid" style="margin-bottom:1.5rem">
+            <div class="col-8 card">
+                <h2>Présentation générale</h2>
+                <p class="muted">Le Maroc est un carrefour de civilisations. Sa position géographique lui confère des côtes atlantiques et méditerranéennes, des reliefs élevés (montagnes de l'Atlas) et des étendues désertiques (Sahara). Sa population est diverse — Arabes, Berbères, et influences africaines et méditerranéennes.</p>
+                <p>Langues : arabe (darija), amazighe (berbère), français largement utilisé. Monnaie : dirham marocain (MAD).</p>
+
+                <div class="stats" aria-hidden="true">
+                    <div class="stat">
+                        <div style="font-weight:700; font-size:1.1rem">12+</div>
+                        <div class="muted">Régions climatiques</div>
+                    </div>
+                    <div class="stat">
+                        <div style="font-weight:700; font-size:1.1rem">5</div>
+                        <div class="muted">Villes historiques majeures</div>
+                    </div>
+                    <div class="stat">
+                        <div style="font-weight:700; font-size:1.1rem">Erg</div>
+                        <div class="muted">Sables et dunes emblématiques</div>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="col-4 card">
+                <h3>Points rapides</h3>
+                <ul class="bullets">
+                    <li>Capitale : Rabat</li>
+                    <li>Monnaie : Dirham (MAD)</li>
+                    <li>Meilleur pour visiter : printemps / automne</li>
+                </ul>
+            </aside>
+        </section>
+
+        <section id="sahara" class="grid" style="margin-bottom:1.5rem">
+            <div class="col-8 card">
+                <h2>Le Sahara marocain — focus</h2>
+                <p>Le Sahara marocain est la façade désertique qui commence au sud-est du pays et s'étend en vastes erg et regs. C'est une région d'une beauté minérale, connue pour ses grandes dunes, ses oasis, ses ksours et sa tradition nomade vivant encore aujourd'hui dans certaines zones.</p>
+
+                <h3>Sites incontournables</h3>
+                <ul>
+                    <li><strong>Erg Chebbi (Merzouga)</strong> — Dunes élevées, principale destination pour le lever et coucher de soleil sur les dunes, avec camps sahariens confortables.</li>
+                    <li><strong>Erg Chigaga</strong> — Plus sauvage et isolé, accessible depuis Mhamid, apprécié des randonneurs à dos de chameau.</li>
+                    <li><strong>Ouarzazate &amp; Aït Benhaddou</strong> — Porte du désert, célèbres pour leurs kasbahs et studios de cinéma.</li>
+                </ul>
+
+                <h3>Expériences recommandées</h3>
+                <ul>
+                    <li>Balade à dos de chameau au coucher du soleil et nuit en bivouac sous les étoiles.</li>
+                    <li>Navigation dans les dunes en 4x4 pour découvrir des zones reculées.</li>
+                    <li>Observation astronomique — le ciel saharien est idéal pour voir la Voie lactée.</li>
+                    <li>Rencontre avec les communautés locales : musiques, contes, artisanat.</li>
+                </ul>
+
+                <h3>Conseils pratiques pour visiter le Sahara</h3>
+                <ul>
+                    <li>Meilleures périodes : mars–mai et septembre–novembre (températures agréables).</li>
+                    <li>Apportez : eau, protection solaire, foulard (pour le vent et le sable), chaussures fermées pour le soir.</li>
+                    <li>Sécurité : privilégiez des guides locaux certifiés et informez-vous sur les conditions météo avant les excursions.</li>
+                </ul>
+            </div>
+
+            <aside class="col-4 card">
+                <h3>Carte rapide</h3>
+                <p class="muted">Localisation approximative du Sahara marocain (Merzouga / Erg Chebbi)</p>
+                <div style="height:220px; border-radius:8px; overflow:hidden; margin-top:0.6rem">
+                    <iframe title="Carte Sahara Marocain" src="https://www.openstreetmap.org/export/embed.html?bbox=-4.5%2C30.8%2C-0.9%2C31.7&amp;layer=mapnik" style="border:0; width:100%; height:100%;"></iframe>
+                </div>
+            </aside>
+        </section>
+
+        <section id="galerie" class="card" style="margin-bottom:1.5rem">
+            <h2>Galerie</h2>
+            <p class="muted">Quelques images représentatives — dunes, oasis et vie locale.</p>
+            <div class="gallery" style="margin-top:1rem">
+                <img src="images/Erg_Chebbi_dunes.jpg" alt="Dunes d'Erg Chebbi">
+                <img src="images/Merzouga_Camp.jpg" alt="Camp saharien près de Merzouga">
+                <img src="images/Ait_Benhaddou_2016.jpg" alt="Aït Benhaddou">
+                <img src="images/Oasis_Morocco.jpg" alt="Oasis dans le désert">
+                <img src="images/Sahara_night_sky.jpg" alt="Ciel étoilé au Sahara">
+                <img src="images/Berber_market.jpg" alt="Marché berbère traditionnel">
+            </div>
+        </section>
+
+        <section id="pratique" class="grid" style="margin-bottom:1.5rem">
+            <div class="col-8 card">
+                <h2>Informations pratiques</h2>
+                <h3>Transports</h3>
+                <p>Les grandes villes sont reliées par avion et train. Pour rejoindre le Sahara (Merzouga, Mhamid), les transferts se font généralement en voiture ou 4x4 depuis Ouarzazate, Erfoud ou Rissani.</p>
+
+                <h3>Hébergement</h3>
+                <p>Options : hôtels, riads en ville, camps confort et bivouacs dans le désert. Réservez à l'avance en haute saison.</p>
+
+                <h3>Respect &amp; éthique</h3>
+                <p>Respectez les communautés locales : demandez la permission avant de photographier les personnes, soutenez l'artisanat local et suivez les consignes des guides.</p>
+            </div>
+
+            <aside class="col-4 card">
+                <h3>Contact &amp; Ressources</h3>
+                <p class="muted">Besoin d'aide pour planifier ?</p>
+                <p style="margin-top:0.6rem"><strong>Email :</strong> info@decouvertedumaroc.example</p>
+                <p><strong>Astuce :</strong> engagez un guide local pour les excursions sahariennes.</p>
+            </aside>
+        </section>
+
+        <section class="card" style="text-align:center; margin-bottom:2rem">
+            <h2>Prêt pour l'aventure ?</h2>
+            <p class="muted">Le Sahara marocain promet des expériences inoubliables — paysages immenses, nuits étoilées et accueil chaleureux.</p>
+            <a href="#pratique" class="cta" style="margin-top:0.8rem; display:inline-block">Planifier ma visite</a>
+        </section>
+
+        <footer>
+            <div class="container">
+                <p>&copy; 2025 Découverte du Maroc — Contenu informatif. Images : Wikimedia Commons. Réalisé par votre assistant.</p>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        // Smooth scroll for internal links
+        document.querySelectorAll('a[href^="#"]').forEach(a=>{
+            a.addEventListener('click', function(e){
+                const target = document.querySelector(this.getAttribute('href'));
+                if(target){ e.preventDefault(); target.scrollIntoView({behavior:'smooth', block:'start'}); }
+            })
+        })
+    </script>
+</body>
+</html>
