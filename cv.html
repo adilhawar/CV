@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HAWAR ADIL — CV & Portfolio</title>
+  <meta name="description" content="CV professionnel de Hawar Adil — Concepteur schématique électrique. Expériences, compétences et contact.">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#f4f6f8;--primary:#0b3d91;--muted:#555;--card:#ffffff;--radius:12px;--container:1000px}
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,Segoe UI,Arial;color:var(--primary);margin:0;background:var(--bg);-webkit-font-smoothing:antialiased}
+    .wrap{max-width:var(--container);margin:24px auto;padding:24px}
+    header.hero{background:var(--primary);color:#fff;border-radius:14px;padding:28px;display:flex;align-items:center;gap:20px}
+    .hero-left{flex:1}
+    .name{font-size:1.9rem;font-weight:700;margin:0}
+    .title{font-size:1.05rem;margin:6px 0 0 0;opacity:0.95}
+    .cta{margin-top:12px}
+    .btn{display:inline-block;background:#fff;color:var(--primary);padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:700;margin-right:8px}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.18);color:#fff}
+    .hero-right{width:120px;height:120px;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(11,30,80,0.12);display:flex;align-items:center;justify-content:center;background:#fff;color:var(--primary);font-weight:700}
+    .hero-right img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block}
+    .avatar-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:28px}
+    .proj-placeholder{width:100%;height:120px;background:#e9eefc;display:flex;align-items:center;justify-content:center;color:var(--primary);font-weight:700}
+
+    main{display:grid;grid-template-columns:2fr 1fr;gap:18px;margin-top:18px}
+    .card{background:var(--card);border-radius:12px;padding:18px;box-shadow:0 6px 24px rgba(12,30,70,0.06)}
+    h2{color:var(--primary);margin:0 0 12px 0}
+    p.lead{color:var(--muted);margin:0 0 12px 0}
+
+    /* À propos */
+    .about{display:flex;gap:16px;align-items:center}
+    .avatar{width:120px;height:120px;border-radius:10px;overflow:hidden;flex:0 0 120px}
+    .avatar img{width:100%;height:100%;object-fit:cover}
+
+    /* Compétences */
+    .skills{display:flex;flex-wrap:wrap;gap:10px}
+    .skill{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:#f3f6fb;color:var(--primary);font-weight:600}
+    .skill svg{width:18px;height:18px;fill:var(--primary);opacity:0.95}
+
+    /* Timeline */
+    .timeline{position:relative;padding-left:18px}
+    .timeline:before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--primary),#4a6fbf);border-radius:2px}
+    .entry{position:relative;padding:12px 0 12px 16px}
+    .entry:before{content:"";position:absolute;left:-6px;top:18px;width:12px;height:12px;background:#fff;border:3px solid var(--primary);border-radius:50%}
+    .entry .meta{font-size:0.9rem;color:var(--muted)}
+    .entry .role{font-weight:700;margin:4px 0}
+
+    /* Gallery */
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .proj{border-radius:8px;overflow:hidden;position:relative}
+    .proj img{width:100%;height:120px;object-fit:cover;display:block}
+    .proj .info{padding:8px;background:#fff}
+
+    /* Contact */
+    .contact-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+    .socials{display:flex;gap:8px;margin-top:6px}
+    .socials a{display:inline-flex;width:38px;height:38px;border-radius:8px;background:#0b3d91;color:#fff;align-items:center;justify-content:center;text-decoration:none}
+
+    /* Couleur claire pour le paragraphe d'accroche dans l'en-tête */
+    .hero .hero-lead{ color: rgba(255,255,255,0.92); }
+
+    footer{margin-top:16px;text-align:center;color:var(--muted);font-size:0.9rem}
+
+    @media (max-width:900px){
+      .wrap{padding:16px}
+      main{grid-template-columns:1fr;gap:12px}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+      .hero{flex-direction:column;align-items:flex-start}
+      .hero-left{padding-right:0}
+      .hero-right{width:100%;height:160px}
+      .hero-right img{width:100%;height:100%;object-fit:cover;object-position:center 30%;border-radius:10px}
+      .card{padding:14px}
+      .btn{padding:10px 14px;min-height:44px}
+      h1.name{font-size:clamp(1.4rem,4vw,1.8rem)}
+      h2{font-size:clamp(1.05rem,3.2vw,1.25rem)}
+    }
+
+    @media (max-width:600px){
+      .wrap{padding:12px}
+      main{gap:10px}
+      .timeline{padding-left:8px}
+      .timeline:before{left:4px;top:12px}
+      .entry{padding-left:8px;padding-bottom:10px}
+      .entry .meta{font-size:0.82rem}
+      .card{padding:12px}
+      .hero-right{height:140px}
+      .hero-right img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+      .skills{gap:8px}
+      .contact-list{gap:6px}
+      .socials a{width:36px;height:36px}
+    }
+
+    /* Typography scaling for good readability */
+    h1.name{font-size:clamp(1.6rem,2.4vw,1.9rem)}
+    h2{font-size:clamp(1.1rem,2vw,1.4rem)}
+
+    /* Ensure images and media are fluid */
+    img{max-width:100%;height:auto;display:block}
+
+    /* Slightly tighter spacing for very small screens */
+    @media (max-width:480px){
+      .card{padding:10px}
+      .btn{padding:10px 12px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <header class="hero">
+      <div class="hero-left">
+        <h1 class="name">HAWAR ADIL</h1>
+        
+        <p class="lead hero-lead">Concepteur schématique électrique spécialisé dans les secteurs ferroviaire, automobile et aéronautique. Expérience en conception, documentation technique et gestion de la configuration.</p>
+        <div class="cta">
+          <a class="btn" href="#contact">Contactez-moi</a>
+          <a class="btn ghost" href="cv.pdf" download>Télécharger CV</a>
+        </div>
+      </div>
+      <div class="hero-right" aria-hidden="true">
+        <img src="images/avatar.jpg" alt="Photo de profil">
+      </div>
+    </header>
+
+    <main>
+      <section>
+        <article class="card">
+          <h2>À propos</h2>
+          <div class="about">
+            <div>
+              <p class="lead">Concepteur schématique électrique avec plus de 10 ans d'expérience dans la rédaction de documentation technique, la conception de schémas électriques et la gestion d'informations techniques (SAP). Je recherche des missions dans la conception électrique et l'ingénierie systèmes.</p>
+              <p style="margin:6px 0 0 0;color:var(--muted)"><strong>35 ans</strong> • <strong>Célibataire</strong> • <strong>Localisation :</strong> Casablanca, Maroc</p>
+            </div>
+          </div>
+
+          <!-- Compétences déplacées après les expériences professionnelles -->
+
+          <div class="card" style="margin-top:14px">
+          <h2 style="margin-top:14px">Expériences professionnelles</h2>
+          <div class="timeline">
+            <div class="entry">
+              <div class="meta">JANV 2024 — Présent</div>
+              <div class="role">Concepteur Schématique électrique — SEGULA Technologies Maroc (Ferroviaire, Projet SCIAD – TGV 2020)</div>
+              <div class="muted">
+                <ul>
+                  <li>Analyse technique de la demande client.</li>
+                  <li>Conception des schémas de dépannage des fonctions (CLIM, TOI, AIR, LIG…) sous le logiciel E3s.</li>
+                  <li>Réalisation des schémas fournisseurs des boîtes grises et intégration des appareils depuis la wirelist.</li>
+                  <li>Mise à jour et création des composants électriques dans la bibliothèque E3s.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="entry">
+              <div class="meta">DEC 2022 — DEC 2023</div>
+              <div class="role">Concepteur Mécanique — SEGULA Technologies Maroc (Automobile)</div>
+              <div class="muted">
+                <ul>
+                  <li>Conception et développement des pièces mécaniques automobiles (silhouette / portes AV-AR) pour les projets K0 et SLCV K0NA, département BIW.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="entry">
+              <div class="meta">MAI 2012 — JUIN 2020</div>
+              <div class="role">Consultant / Concepteur Technique — AKKA Technologies Maroc (Aéronautique)</div>
+              <div class="muted">
+                <ul>
+                  <li>Création des manuels de maintenance et conception/mise à jour de la documentation technique (maintenance, installation, description du fonctionnement) pour avions Airbus A340 / A350 en respectant normes et spécifications clients.</li>
+                  <li>Conception des maquettes sur l'outil de dessin SEE ELEC.</li>
+                  <li>Gestion de la configuration des informations techniques sur SAP.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <h2>Formations & Certifications</h2>
+          <div style="margin-top:8px">
+            <div style="font-weight:700">2023 — 2024 — Licence Professionnelle en conception des systèmes automobiles et aéronautiques</div>
+            <div class="muted">Ecole Nationale Supérieure des Arts et Métiers, Casablanca</div>
+
+            <div style="margin-top:12px;font-weight:700">2009 — 2011 — Diplôme de Technicien spécialisé en Electromécanique des Systèmes Automatisés</div>
+            <div class="muted">Institut Spécialisé de Technologie Appliquée Inter-entreprises (ISTA-IE) de Casablanca</div>
+
+            <div style="margin-top:12px;font-weight:700">2008 — 2009 — Baccalauréat Série Sciences Expérimentales (Option : Sciences Physiques)</div>
+            <div class="muted">Lycée Abou Chouaib Doukali</div>
+          </div>
+
+          <!-- Compétences (déplacées après les expériences) -->
+          <h2 style="margin-top:14px">Compétences</h2>
+          <div class="skills" style="margin-bottom:14px">
+            <div class="skill"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L2 7l10 5 10-5-10-5zm0 7.5L4.5 7 12 3.5 19.5 7 12 9.5zM2 17l10 5 10-5v-2l-10 5-10-5v2z"/></svg> Dessin industriel</div>
+            <div class="skill"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zM7 10l3 3 7-7-1.5-1.5L10 10 8.5 8.5 7 10z"/></svg> Conception 2D & 3D</div>
+            <div class="skill"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 6h18v2H3V6zm0 5h12v2H3v-2zm0 5h18v2H3v-2z"/></svg> Conception schémas électriques</div>
+            <div class="skill"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2l4 4-4 4-4-4 4-4zm0 8l8 8-8 4-8-4 8-8z"/></svg> Gestion de configuration (SAP)</div>
+          </div>
+
+          <!-- Section Projets supprimée par demande de l'utilisateur -->
+        </article>
+      </section>
+
+      <aside>
+        <div class="card">
+          <h2 id="contact">Contact</h2>
+          <ul class="contact-list" style="margin-top:8px">
+            <li>
+              <a href="mailto:ad.hawar@gmail.com" style="display:flex;gap:8px;align-items:center;text-decoration:none;color:inherit">
+                <svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:var(--primary);opacity:0.95" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                <span>ad.hawar@gmail.com</span>
+              </a>
+            </li>
+            <li>
+              <a href="tel:+2120635973413" style="display:flex;gap:8px;align-items:center;text-decoration:none;color:inherit">
+                <svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:var(--primary);opacity:0.95" aria-hidden="true"><path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.11-.21c1.21.48 2.53.74 3.88.74a1 1 0 011 1v3.5a1 1 0 01-1 1C10.85 22 2 13.15 2 3a1 1 0 011-1h3.5a1 1 0 011 1c0 1.35.26 2.67.74 3.88.15.29.07.64-.21.86l-2.4 1.05z"/></svg>
+                <span>06 35 97 34 13</span>
+              </a>
+            </li>
+            <li style="display:flex;gap:8px;align-items:center">
+              <svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:var(--primary);opacity:0.95" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/></svg>
+              <span>Casablanca, Maroc</span>
+            </li>
+          </ul>
+          <div class="socials">
+            <a href="#" title="LinkedIn">in</a>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <h2>Logiciels</h2>
+          <div style="margin-top:8px" class="skills">
+            <div class="skill">Pack Office</div>
+            <div class="skill">SAP</div>
+            <div class="skill">AutoCAD 2D</div>
+            <div class="skill">CATIA V5</div>
+            <div class="skill">SEE Electrical Expert</div>
+            <div class="skill">E3.series</div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <h2>Langues</h2>
+          <div style="margin:6px 0 0 0;display:flex;gap:36px;flex-wrap:wrap;color:var(--muted)">
+            <span>Arabe : maternelle</span>
+            <span>Français : courant</span>
+            <span>Anglais : intermédiaire</span>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <p class="muted">© 2025 HAWAR ADIL — CV & Portfolio. Remplacez le contenu par vos informations personnelles.</p>
+    </footer>
+  </div>
+</body>
+</html>
