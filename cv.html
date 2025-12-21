@@ -69,7 +69,7 @@
       .hero{flex-direction:column;align-items:flex-start}
       .hero-left{padding-right:0}
       .hero-right{width:100%;height:160px}
-      .hero-right img{width:100%;height:100%;object-fit:cover;object-position:center 30%;border-radius:10px}
+      .hero-right img{width:100%;height:100%;object-fit:cover;object-position:center 25%;border-radius:10px}
       .card{padding:14px}
       .btn{padding:10px 14px;min-height:44px}
       h1.name{font-size:clamp(1.4rem,4vw,1.8rem)}
@@ -84,8 +84,8 @@
       .entry{padding-left:8px;padding-bottom:10px}
       .entry .meta{font-size:0.82rem}
       .card{padding:12px}
-      .hero-right{height:140px}
-      .hero-right img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+      .hero-right{height:180px}
+      .hero-right img{width:100%;height:100%;object-fit:cover;object-position:center 15%}
       .skills{gap:8px}
       .contact-list{gap:6px}
       .socials a{width:36px;height:36px}
@@ -103,6 +103,12 @@
       .card{padding:10px}
       .btn{padding:10px 12px}
     }
+
+    /* Improve avatar framing on large screens */
+    @media (min-width:901px){
+      .hero-right{width:180px;height:180px}
+      .hero-right img{object-position:center 20%}
+    }
   </style>
 </head>
 <body>
@@ -119,7 +125,7 @@
         </div>
       </div>
       <div class="hero-right" aria-hidden="true">
-        <img src="images/avatar.jpg" alt="Photo de profil">
+        <img src="images/Ma%20photo.png" alt="Photo de profil">
       </div>
     </header>
 
