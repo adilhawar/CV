@@ -1,263 +1,875 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>HAWAR ADIL — CV & Portfolio</title>
-  <meta name="description" content="CV professionnel de Hawar Adil — Concepteur schématique électrique. Expériences, compétences et contact.">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <meta name="description"
+    content="CV professionnel de Hawar Adil — Concepteur schématique électrique. Expériences, compétences et contact.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@500;700;800&display=swap"
+    rel="stylesheet">
+
   <style>
-    :root{--bg:#f4f6f8;--primary:#0b3d91;--muted:#555;--card:#ffffff;--radius:12px;--container:1000px}
-    *{box-sizing:border-box}
-    body{font-family:Inter,system-ui,Segoe UI,Arial;color:var(--primary);margin:0;background:var(--bg);-webkit-font-smoothing:antialiased}
-    .wrap{max-width:var(--container);margin:24px auto;padding:24px}
-    header.hero{background:var(--primary);color:#fff;border-radius:14px;padding:28px;display:flex;align-items:center;gap:20px}
-    .hero-left{flex:1}
-    .name{font-size:1.9rem;font-weight:700;margin:0}
-    .title{font-size:1.05rem;margin:6px 0 0 0;opacity:0.95}
-    .cta{margin-top:12px}
-    .btn{display:inline-block;background:#fff;color:var(--primary);padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:700;margin-right:8px}
-    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.18);color:#fff}
-    .hero-right{width:120px;height:120px;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(11,30,80,0.12);display:flex;align-items:center;justify-content:center;background:#fff;color:var(--primary);font-weight:700}
-    .hero-right img{width:100%;height:100%;object-fit:cover;display:block}
-    .avatar-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:28px}
-    .proj-placeholder{width:100%;height:120px;background:#e9eefc;display:flex;align-items:center;justify-content:center;color:var(--primary);font-weight:700}
+    /* VARIABLES & RESET */
+    :root {
+      /* Palette de couleurs "Slate & Royal Blue" */
+      --primary: #0f172a;
+      /* Dark Slate */
+      --primary-light: #334155;
+      --accent: #2563eb;
+      /* Royal Blue */
+      --accent-light: #eff6ff;
+      /* Light Blue Background */
+      --bg: #f8fafc;
+      /* Very Light Grey */
+      --card-bg: #ffffff;
+      --text: #334155;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
 
-    main{display:grid;grid-template-columns:2fr 1fr;gap:18px;margin-top:18px}
-    .card{background:var(--card);border-radius:12px;padding:18px;box-shadow:0 6px 24px rgba(12,30,70,0.06)}
-    h2{color:var(--primary);margin:0 0 12px 0}
-    p.lead{color:var(--muted);margin:0 0 12px 0}
+      --radius: 16px;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025);
 
-    /* À propos */
-    .about{display:flex;gap:16px;align-items:center}
-    .avatar{width:120px;height:120px;border-radius:10px;overflow:hidden;flex:0 0 120px}
-    .avatar img{width:100%;height:100%;object-fit:cover}
-
-    /* Compétences */
-    .skills{display:flex;flex-wrap:wrap;gap:10px}
-    .skill{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:#f3f6fb;color:var(--primary);font-weight:600}
-    .skill svg{width:18px;height:18px;fill:var(--primary);opacity:0.95}
-
-    /* Timeline */
-    .timeline{position:relative;padding-left:18px}
-    .timeline:before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--primary),#4a6fbf);border-radius:2px}
-    .entry{position:relative;padding:12px 0 12px 16px}
-    .entry:before{content:"";position:absolute;left:-6px;top:18px;width:12px;height:12px;background:#fff;border:3px solid var(--primary);border-radius:50%}
-    .entry .meta{font-size:0.9rem;color:var(--muted)}
-    .entry .role{font-weight:700;margin:4px 0}
-
-    /* Gallery */
-    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-    .proj{border-radius:8px;overflow:hidden;position:relative}
-    .proj img{width:100%;height:120px;object-fit:cover;display:block}
-    .proj .info{padding:8px;background:#fff}
-
-    /* Contact */
-    .contact-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
-    .socials{display:flex;gap:8px;margin-top:6px}
-    .socials a{display:inline-flex;width:38px;height:38px;border-radius:8px;background:#0b3d91;color:#fff;align-items:center;justify-content:center;text-decoration:none}
-
-    /* Couleur claire pour le paragraphe d'accroche dans l'en-tête */
-    .hero .hero-lead{ color: rgba(255,255,255,0.92); }
-
-    footer{margin-top:16px;text-align:center;color:var(--muted);font-size:0.9rem}
-
-    @media (max-width:900px){
-      .wrap{padding:16px}
-      main{grid-template-columns:1fr;gap:12px}
-      .gallery{grid-template-columns:repeat(2,1fr)}
-      .hero{flex-direction:column;align-items:flex-start}
-      .hero-left{padding-right:0}
-      .hero-right{width:100%;height:160px}
-      .hero-right img{width:100%;height:100%;object-fit:cover;object-position:center 25%;border-radius:10px}
-      .card{padding:14px}
-      .btn{padding:10px 14px;min-height:44px}
-      h1.name{font-size:clamp(1.4rem,4vw,1.8rem)}
-      h2{font-size:clamp(1.05rem,3.2vw,1.25rem)}
+      --container-width: 1024px;
+      --header-height: 280px;
     }
 
-    @media (max-width:600px){
-      .wrap{padding:12px}
-      main{gap:10px}
-      .timeline{padding-left:8px}
-      .timeline:before{left:4px;top:12px}
-      .entry{padding-left:8px;padding-bottom:10px}
-      .entry .meta{font-size:0.82rem}
-      .card{padding:12px}
-      .hero-right{height:180px}
-      .hero-right img{width:100%;height:100%;object-fit:cover;object-position:center 15%}
-      .skills{gap:8px}
-      .contact-list{gap:6px}
-      .socials a{width:36px;height:36px}
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
 
-    /* Typography scaling for good readability */
-    h1.name{font-size:clamp(1.6rem,2.4vw,1.9rem)}
-    h2{font-size:clamp(1.1rem,2vw,1.4rem)}
-
-    /* Ensure images and media are fluid */
-    img{max-width:100%;height:auto;display:block}
-
-    /* Slightly tighter spacing for very small screens */
-    @media (max-width:480px){
-      .card{padding:10px}
-      .btn{padding:10px 12px}
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 40px;
     }
 
-    /* Improve avatar framing on large screens */
-    @media (min-width:901px){
-      .hero-right{width:180px;height:180px}
-      .hero-right img{object-position:center 20%}
+    h1,
+    h2,
+    h3,
+    h4,
+    .font-heading {
+      font-family: 'Outfit', sans-serif;
+      color: var(--primary);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.2s ease;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    /* LAYOUT */
+    .container {
+      max-width: var(--container-width);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* HEADER / HERO */
+    .header-bg {
+      background: linear-gradient(135deg, var(--primary) 0%, #1e293b 100%);
+      color: white;
+      padding-top: 40px;
+      padding-bottom: 80px;
+      margin-bottom: -60px;
+      /* Overlap effect */
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Decorative circle */
+    .header-bg::before {
+      content: '';
+      position: absolute;
+      top: -50px;
+      right: -50px;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.2) 0%, rgba(255, 255, 255, 0) 70%);
+      border-radius: 50%;
+    }
+
+    .hero-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 30px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .hero-text h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+      color: white;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .hero-text .title {
+      font-size: 1.25rem;
+      color: rgba(255, 255, 255, 0.9);
+      font-weight: 400;
+      max-width: 600px;
+      margin-bottom: 24px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+      box-shadow: 0 4px 6px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: #1d4ed8;
+      transform: translateY(-1px);
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* MAIN GRID */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 24px;
+      margin-top: 0;
+      position: relative;
+      z-index: 20;
+    }
+
+    /* LEFT SIDEBAR */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .profile-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+      border: 1px solid var(--border);
+    }
+
+    .avatar-frame {
+      width: 160px;
+      height: 160px;
+      margin: 0 auto 20px;
+      border-radius: 20px;
+      padding: 6px;
+      background: white;
+      box-shadow: var(--shadow-md);
+      transform: rotate(-3deg);
+      transition: transform 0.3s ease;
+    }
+
+    .profile-card:hover .avatar-frame {
+      transform: rotate(0deg) scale(1.02);
+    }
+
+    .avatar-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 16px;
+      display: block;
+    }
+
+    .contact-info {
+      text-align: left;
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.9rem;
+      color: var(--text);
+      padding: 8px;
+      border-radius: 8px;
+      transition: background 0.2s;
+    }
+
+    .contact-item:hover {
+      background: var(--bg);
+    }
+
+    .contact-icon {
+      width: 32px;
+      height: 32px;
+      background: var(--accent-light);
+      color: var(--accent);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-icon svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    .sidebar-section {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border);
+    }
+
+    .sidebar-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sidebar-title::before {
+      content: '';
+      width: 4px;
+      height: 20px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    /* SKILLS TAGS */
+    .skills-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-tag {
+      background: var(--bg);
+      color: var(--primary);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      transition: all 0.2s;
+    }
+
+    .skill-tag:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    /* RIGHT CONTENT */
+    .content-area {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border);
+      animation: fadeIn 0.6s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+    }
+
+    .section-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--primary);
+      color: white;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.2);
+    }
+
+    .section-icon svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    /* TIMELINE */
+    .timeline {
+      position: relative;
+      padding-left: 20px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 10px;
+      bottom: 0;
+      width: 2px;
+      background: var(--border);
+      border-radius: 1px;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 24px;
+      padding-bottom: 32px;
+    }
+
+    .timeline-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .timeline-marker {
+      position: absolute;
+      left: -6px;
+      top: 6px;
+      width: 14px;
+      height: 14px;
+      background: white;
+      border: 3px solid var(--accent);
+      border-radius: 50%;
+      z-index: 2;
+    }
+
+    .timeline-date {
+      display: inline-block;
+      padding: 4px 10px;
+      background: var(--accent-light);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      border-radius: 20px;
+      margin-bottom: 8px;
+    }
+
+    .timeline-role {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .timeline-company {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .timeline-content ul {
+      list-style-type: disc;
+      padding-left: 18px;
+    }
+
+    .timeline-content li {
+      margin-bottom: 6px;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    /* ABOUT TEXT */
+    .lead-text {
+      font-size: 1.05rem;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    .bio-meta {
+      display: flex;
+      gap: 16px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      background: var(--bg);
+      padding: 12px;
+      border-radius: 8px;
+    }
+
+    .bio-meta span strong {
+      color: var(--primary);
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .hero-content {
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+      }
+
+      .hero-text .title {
+        margin: 0 auto 24px;
+      }
+
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+
+      .profile-card,
+      .sidebar-section {
+        flex: 1;
+        min-width: 280px;
+      }
+
+      .avatar-frame {
+        margin: 0 auto 16px;
+      }
+
+      .contact-info {
+        align-items: center;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .sidebar {
+        flex-direction: column;
+      }
+
+      .header-bg {
+        margin-bottom: 20px;
+        padding-bottom: 40px;
+      }
+
+      .hero-content {
+        gap: 20px;
+      }
+
+      .hero-text h1 {
+        font-size: 2.2rem;
+      }
+
+      .card {
+        padding: 20px;
+      }
+    }
+
+    @media print {
+      .header-bg {
+        background: none;
+        color: black;
+        padding: 0;
+        margin-bottom: 20px;
+      }
+
+      .header-bg::before {
+        display: none;
+      }
+
+      .hero-text h1 {
+        color: black;
+        font-size: 2.5rem;
+      }
+
+      .hero-text .title {
+        color: #555;
+      }
+
+      .btn {
+        display: none;
+      }
+
+      body {
+        background: white;
+        -webkit-print-color-adjust: exact;
+      }
+
+      .main-grid {
+        display: block;
+      }
+
+      .sidebar {
+        display: block;
+        width: 100%;
+        border-bottom: 1px solid #ddd;
+        margin-bottom: 20px;
+      }
+
+      .profile-card,
+      .sidebar-section,
+      .card {
+        box-shadow: none;
+        border: none;
+        padding: 0;
+        margin-bottom: 20px;
+      }
+
+      .section-icon {
+        border: 1px solid #ddd;
+        color: black;
+        background: white;
+      }
+
+      .timeline-marker {
+        border-color: black;
+      }
+
+      .timeline-date {
+        border: 1px solid #ddd;
+        background: white;
+        color: black;
+      }
     }
   </style>
 </head>
-<body>
-  <div class="wrap">
 
-    <header class="hero">
-      <div class="hero-left">
-        <h1 class="name">HAWAR ADIL</h1>
-        
-        <p class="lead hero-lead">Concepteur schématique électrique spécialisé dans les secteurs ferroviaire, automobile et aéronautique. Expérience en conception, documentation technique et gestion de la configuration.</p>
-        <div class="cta">
-          <a class="btn" href="#contact">Contactez-moi</a>
-          <a class="btn ghost" href="cv.pdf" download>Télécharger CV</a>
+<body>
+
+  <!-- Header / Hero Section -->
+  <header class="header-bg">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-text">
+          <h1>HAWAR ADIL</h1>
+          <p class="title">Concepteur schématique électrique spécialisé dans les secteurs ferroviaire, automobile et
+            aéronautique.</p>
+          <div class="hero-buttons">
+            <a href="#contact" class="btn btn-primary">
+              <svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:currentColor">
+                <path
+                  d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+              </svg>
+              Me contacter
+            </a>
+            <a href="cv.pdf" download class="btn btn-glass">
+              <svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:currentColor">
+                <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" />
+              </svg>
+              Télécharger CV
+            </a>
+          </div>
         </div>
       </div>
-      <div class="hero-right" aria-hidden="true">
-        <img src="images/Ma%20photo.png" alt="Photo de profil">
-      </div>
-    </header>
+    </div>
+  </header>
 
-    <main>
-      <section>
-        <article class="card">
-          <h2>À propos</h2>
-          <div class="about">
-            <div>
-              <p class="lead">Concepteur schématique électrique avec plus de 10 ans d'expérience dans la rédaction de documentation technique, la conception de schémas électriques et la gestion d'informations techniques (SAP). Je recherche des missions dans la conception électrique et l'ingénierie systèmes.</p>
-              <p style="margin:6px 0 0 0;color:var(--muted)"><strong>35 ans</strong> • <strong>Célibataire</strong> • <strong>Localisation :</strong> Casablanca, Maroc</p>
+  <div class="container">
+    <div class="main-grid">
+
+      <!-- Sidebar -->
+      <aside class="sidebar">
+
+        <!-- Profile Card -->
+        <div class="profile-card">
+          <div class="avatar-frame">
+            <img src="images/Ma%20photo.png" alt="Photo de profil Hawar Adil">
+          </div>
+          <h3 class="font-heading" style="font-size:1.4rem;">Hawar Adil</h3>
+          <p style="color:var(--text-muted); font-size:0.9rem;">Concepteur Schématique</p>
+
+          <div class="contact-info" id="contact">
+            <a href="mailto:ad.hawar@gmail.com" class="contact-item">
+              <div class="contact-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+                </svg>
+              </div>
+              <span style="word-break:break-all">ad.hawar@gmail.com</span>
+            </a>
+            <a href="tel:+2120635973413" class="contact-item">
+              <div class="contact-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.11-.21c1.21.48 2.53.74 3.88.74a1 1 0 011 1v3.5a1 1 0 01-1 1C10.85 22 2 13.15 2 3a1 1 0 011-1h3.5a1 1 0 011 1c0 1.35.26 2.67.74 3.88.15.29.07.64-.21.86l-2.4 1.05z" />
+                </svg>
+              </div>
+              <span>06 35 97 34 13</span>
+            </a>
+            <div class="contact-item">
+              <div class="contact-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z" />
+                </svg>
+              </div>
+              <span>Casablanca, Maroc</span>
+            </div>
+            <a href="#" class="contact-item">
+              <div class="contact-icon">
+                <!-- LinkedIn SVG -->
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                </svg>
+              </div>
+              <span>LinkedIn</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Skills Section -->
+        <div class="sidebar-section">
+          <div class="sidebar-title">Compétences</div>
+          <div class="skills-flex">
+            <span class="skill-tag">Dessin industriel</span>
+            <span class="skill-tag">Conception 2D & 3D</span>
+            <span class="skill-tag">Schémas électriques</span>
+            <span class="skill-tag">Gestion Config (SAP)</span>
+          </div>
+        </div>
+
+        <!-- Logiciels Section -->
+        <div class="sidebar-section">
+          <div class="sidebar-title">Logiciels</div>
+          <div class="skills-flex">
+            <span class="skill-tag">Pack Office</span>
+            <span class="skill-tag">SAP</span>
+            <span class="skill-tag">AutoCAD 2D</span>
+            <span class="skill-tag">CATIA V5</span>
+            <span class="skill-tag">SEE Electrical</span>
+            <span class="skill-tag">E3.series</span>
+          </div>
+        </div>
+
+        <!-- Langues Section -->
+        <div class="sidebar-section">
+          <div class="sidebar-title">Langues</div>
+          <div style="font-size:0.95rem; display:flex; flex-direction:column; gap:8px;">
+            <div style="display:flex; justify-content:space-between;">
+              <span style="font-weight:600">Arabe</span>
+              <span style="color:var(--text-muted)">Maternelle</span>
+            </div>
+            <div style="display:flex; justify-content:space-between;">
+              <span style="font-weight:600">Français</span>
+              <span style="color:var(--text-muted)">Courant</span>
+            </div>
+            <div style="display:flex; justify-content:space-between;">
+              <span style="font-weight:600">Anglais</span>
+              <span style="color:var(--text-muted)">Intermédiaire</span>
             </div>
           </div>
+        </div>
 
-          <!-- Compétences déplacées après les expériences professionnelles -->
+      </aside>
 
-          <div class="card" style="margin-top:14px">
-          <h2 style="margin-top:14px">Expériences professionnelles</h2>
+      <!-- Main Content -->
+      <main class="content-area">
+
+        <!-- About -->
+        <section class="card">
+          <div class="section-header">
+            <div class="section-icon">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+              </svg>
+            </div>
+            <h2 class="section-title">À propos</h2>
+          </div>
+          <p class="lead-text">
+            Concepteur schématique électrique avec plus de 10 ans d'expérience dans la rédaction de documentation
+            technique, la conception de schémas électriques et la gestion d'informations techniques (SAP). Je recherche
+            des missions dans la conception électrique et l'ingénierie systèmes.
+          </p>
+          <div class="bio-meta">
+            <span><strong>35 ans</strong></span> •
+            <span>Célibataire</span> •
+            <span>Basé à Casablanca</span>
+          </div>
+        </section>
+
+        <!-- Experience -->
+        <section class="card">
+          <div class="section-header">
+            <div class="section-icon">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z" />
+              </svg>
+            </div>
+            <h2 class="section-title">Expériences professionnelles</h2>
+          </div>
+
           <div class="timeline">
-            <div class="entry">
-              <div class="meta">JANV 2024 — Présent</div>
-              <div class="role">Concepteur Schématique électrique — SEGULA Technologies Maroc (Ferroviaire, Projet SCIAD – TGV 2020)</div>
-              <div class="muted">
+
+            <div class="timeline-item">
+              <div class="timeline-marker"></div>
+              <div class="timeline-date">JANV 2024 — Présent</div>
+              <div class="timeline-role">Concepteur Schématique électrique</div>
+              <div class="timeline-company">SEGULA Technologies Maroc (Ferroviaire, Projet SCIAD – TGV 2020)</div>
+              <div class="timeline-content">
                 <ul>
                   <li>Analyse technique de la demande client.</li>
-                  <li>Conception des schémas de dépannage des fonctions (CLIM, TOI, AIR, LIG…) sous le logiciel E3s.</li>
-                  <li>Réalisation des schémas fournisseurs des boîtes grises et intégration des appareils depuis la wirelist.</li>
+                  <li>Conception des schémas de dépannage des fonctions (CLIM, TOI, AIR, LIG…) sous le logiciel E3s.
+                  </li>
+                  <li>Réalisation des schémas fournisseurs des boîtes grises et intégration des appareils depuis la
+                    wirelist.</li>
                   <li>Mise à jour et création des composants électriques dans la bibliothèque E3s.</li>
                 </ul>
               </div>
             </div>
 
-            <div class="entry">
-              <div class="meta">DEC 2022 — DEC 2023</div>
-              <div class="role">Concepteur Mécanique — SEGULA Technologies Maroc (Automobile)</div>
-              <div class="muted">
+            <div class="timeline-item">
+              <div class="timeline-marker"></div>
+              <div class="timeline-date">DEC 2022 — DEC 2023</div>
+              <div class="timeline-role">Concepteur Mécanique</div>
+              <div class="timeline-company">SEGULA Technologies Maroc (Automobile)</div>
+              <div class="timeline-content">
                 <ul>
-                  <li>Conception et développement des pièces mécaniques automobiles (silhouette / portes AV-AR) pour les projets K0 et SLCV K0NA, département BIW.</li>
+                  <li>Conception et développement des pièces mécaniques automobiles (silhouette / portes AV-AR) pour les
+                    projets K0 et SLCV K0NA, département BIW.</li>
                 </ul>
               </div>
             </div>
 
-            <div class="entry">
-              <div class="meta">MAI 2012 — JUIN 2020</div>
-              <div class="role">Consultant / Concepteur Technique — AKKA Technologies Maroc (Aéronautique)</div>
-              <div class="muted">
+            <div class="timeline-item">
+              <div class="timeline-marker"></div>
+              <div class="timeline-date">MAI 2012 — JUIN 2020</div>
+              <div class="timeline-role">Consultant / Concepteur Technique</div>
+              <div class="timeline-company">AKKA Technologies Maroc (Aéronautique)</div>
+              <div class="timeline-content">
                 <ul>
-                  <li>Création des manuels de maintenance et conception/mise à jour de la documentation technique (maintenance, installation, description du fonctionnement) pour avions Airbus A340 / A350 en respectant normes et spécifications clients.</li>
+                  <li>Création des manuels de maintenance et conception/mise à jour de la documentation technique
+                    (maintenance, installation, description du fonctionnement) pour avions Airbus A340 / A350 en
+                    respectant normes et spécifications clients.</li>
                   <li>Conception des maquettes sur l'outil de dessin SEE ELEC.</li>
                   <li>Gestion de la configuration des informations techniques sur SAP.</li>
                 </ul>
               </div>
             </div>
+
+          </div>
+        </section>
+
+        <!-- Education -->
+        <section class="card">
+          <div class="section-header">
+            <div class="section-icon">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72l5 2.73 5-2.73v3.72z" />
+              </svg>
+            </div>
+            <h2 class="section-title">Formations & Certifications</h2>
           </div>
 
-          <h2>Formations & Certifications</h2>
-          <div style="margin-top:8px">
-            <div style="font-weight:700">2023 — 2024 — Licence Professionnelle en conception des systèmes automobiles et aéronautiques</div>
-            <div class="muted">Ecole Nationale Supérieure des Arts et Métiers, Casablanca</div>
+          <div class="timeline">
 
-            <div style="margin-top:12px;font-weight:700">2009 — 2011 — Diplôme de Technicien spécialisé en Electromécanique des Systèmes Automatisés</div>
-            <div class="muted">Institut Spécialisé de Technologie Appliquée Inter-entreprises (ISTA-IE) de Casablanca</div>
+            <div class="timeline-item">
+              <div class="timeline-marker"></div>
+              <div class="timeline-date">2023 — 2024</div>
+              <div class="timeline-role">Licence Professionnelle</div>
+              <div class="timeline-company">Conception des systèmes automobiles et aéronautiques — Ecole Nationale
+                Supérieure des Arts et Métiers, Casablanca</div>
+            </div>
 
-            <div style="margin-top:12px;font-weight:700">2008 — 2009 — Baccalauréat Série Sciences Expérimentales (Option : Sciences Physiques)</div>
-            <div class="muted">Lycée Abou Chouaib Doukali</div>
+            <div class="timeline-item">
+              <div class="timeline-marker"></div>
+              <div class="timeline-date">2009 — 2011</div>
+              <div class="timeline-role">Diplôme de Technicien spécialisé (DTS)</div>
+              <div class="timeline-company">Electromécanique des Systèmes Automatisés — Institut Spécialisé de
+                Technologie Appliquée Inter-entreprises (ISTA-IE) de Casablanca</div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-marker"></div>
+              <div class="timeline-date">2008 — 2009</div>
+              <div class="timeline-role">Baccalauréat</div>
+              <div class="timeline-company">Série Sciences Expérimentales (Option : Sciences Physiques) — Lycée Abou
+                Chouaib Doukali</div>
+            </div>
+
           </div>
+        </section>
 
-          <!-- Compétences (déplacées après les expériences) -->
-          <h2 style="margin-top:14px">Compétences</h2>
-          <div class="skills" style="margin-bottom:14px">
-            <div class="skill"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L2 7l10 5 10-5-10-5zm0 7.5L4.5 7 12 3.5 19.5 7 12 9.5zM2 17l10 5 10-5v-2l-10 5-10-5v2z"/></svg> Dessin industriel</div>
-            <div class="skill"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zM7 10l3 3 7-7-1.5-1.5L10 10 8.5 8.5 7 10z"/></svg> Conception 2D & 3D</div>
-            <div class="skill"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 6h18v2H3V6zm0 5h12v2H3v-2zm0 5h18v2H3v-2z"/></svg> Conception schémas électriques</div>
-            <div class="skill"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2l4 4-4 4-4-4 4-4zm0 8l8 8-8 4-8-4 8-8z"/></svg> Gestion de configuration (SAP)</div>
-          </div>
-
-          <!-- Section Projets supprimée par demande de l'utilisateur -->
-        </article>
-      </section>
-
-      <aside>
-        <div class="card">
-          <h2 id="contact">Contact</h2>
-          <ul class="contact-list" style="margin-top:8px">
-            <li>
-              <a href="mailto:ad.hawar@gmail.com" style="display:flex;gap:8px;align-items:center;text-decoration:none;color:inherit">
-                <svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:var(--primary);opacity:0.95" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-                <span>ad.hawar@gmail.com</span>
-              </a>
-            </li>
-            <li>
-              <a href="tel:+2120635973413" style="display:flex;gap:8px;align-items:center;text-decoration:none;color:inherit">
-                <svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:var(--primary);opacity:0.95" aria-hidden="true"><path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.11-.21c1.21.48 2.53.74 3.88.74a1 1 0 011 1v3.5a1 1 0 01-1 1C10.85 22 2 13.15 2 3a1 1 0 011-1h3.5a1 1 0 011 1c0 1.35.26 2.67.74 3.88.15.29.07.64-.21.86l-2.4 1.05z"/></svg>
-                <span>06 35 97 34 13</span>
-              </a>
-            </li>
-            <li style="display:flex;gap:8px;align-items:center">
-              <svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:var(--primary);opacity:0.95" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/></svg>
-              <span>Casablanca, Maroc</span>
-            </li>
-          </ul>
-          <div class="socials">
-            <a href="#" title="LinkedIn">in</a>
-          </div>
-        </div>
-
-        <div class="card" style="margin-top:14px">
-          <h2>Logiciels</h2>
-          <div style="margin-top:8px" class="skills">
-            <div class="skill">Pack Office</div>
-            <div class="skill">SAP</div>
-            <div class="skill">AutoCAD 2D</div>
-            <div class="skill">CATIA V5</div>
-            <div class="skill">SEE Electrical Expert</div>
-            <div class="skill">E3.series</div>
-          </div>
-        </div>
-
-        <div class="card" style="margin-top:14px">
-          <h2>Langues</h2>
-          <div style="margin:6px 0 0 0;display:flex;gap:36px;flex-wrap:wrap;color:var(--muted)">
-            <span>Arabe : maternelle</span>
-            <span>Français : courant</span>
-            <span>Anglais : intermédiaire</span>
-          </div>
-        </div>
-      </aside>
-    </main>
+      </main>
+    </div>
 
     <footer>
-      <p class="muted">© 2025 HAWAR ADIL — CV & Portfolio. Remplacez le contenu par vos informations personnelles.</p>
+      <p>© 2025 HAWAR ADIL — Fait avec passion. Tous droits réservés.</p>
     </footer>
   </div>
+
 </body>
+
 </html>
